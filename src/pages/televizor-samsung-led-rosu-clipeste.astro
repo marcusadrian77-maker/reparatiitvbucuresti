@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import Cifre from '../components/Cifre.astro';
+import Cta from '../components/Cta.astro';
+import Testimoniale from '../components/Testimoniale.astro';
+import { SITE, u } from '../data/site';
+
+const title = "Ledul roșu clipește la televizorul Samsung: ce înseamnă";
+const description = "Ledul roșu al televizorului Samsung clipește și aparatul nu pornește? Când e normal, ce verificați la priză și ce piese pot fi defecte. Diagnostic gratuit.";
+const canonical = new URL(Astro.url.pathname, SITE.domeniu).href;
+
+const faq = [
+  ["De ce pâlpâie ledul la televizorul Samsung?", "Dacă pâlpâie o singură dată la fiecare tastă, doar confirmă comanda. Dacă pâlpâie continuu și ecranul rămâne negru, televizorul nu își termină pornirea, de obicei din cauza alimentării, a iluminării sau a plăcii principale."],
+  ["Se poate repara acasă?", "De cele mai multe ori da, la televizoare de până la 55 de inch, dacă avem piesa pe stoc. Defectele de pe placa principală și televizoarele mai mari se repară în atelier."],
+  ["Este periculos să îl las în priză?", "Mai bine îl scoateți. Televizorul încearcă repetat să pornească cu un defect activ. Dacă simțiți miros neobișnuit sau auziți pocnituri, scoateți-l imediat din priză."],
+  ["O resetare din fabrică ajută?", "Nu. Resetarea se face din meniu, iar aici televizorul nu ajunge să pornească. Singura „resetare” utilă este scoaterea din priză pentru treizeci de secunde."],
+];
+
+const schemaExtra = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Acasă', item: SITE.domeniu + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Reparații televizoare Samsung', item: SITE.domeniu + '/reparatii-televizoare-samsung/' },
+      { '@type': 'ListItem', position: 3, name: "Led roșu Samsung", item: canonical },
+    ] },
+    { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+};
+---
+<Base title={title} description={description} schemaExtra={schemaExtra}>
+  <section class="hero-img"><div class="wrap">
+    <span class="badge">Samsung · led de stare</span>
+    <h1>Ledul roșu clipește la televizorul Samsung</h1>
+    <p class="lead">Un led roșu aprins constant este normal. Unul care clipește fără oprire, cu ecranul negru, arată că televizorul încearcă să pornească și nu reușește.</p>
+    <a class="btn btn-white" href={SITE.telefonHref}>📞 {SITE.telefon}</a>
+    <a class="btn btn-wa" href={SITE.whatsapp} rel="noopener">💬 WhatsApp</a>
+  </div></section>
+  <Cifre />
+
+  <section class="sec"><div class="wrap">
+    <div class="note-green" style="margin:0 0 22px"><strong>Pe scurt:</strong> led roșu <strong>aprins continuu</strong> = televizor în standby, normal. Led care <strong>clipește continuu</strong> și ecran negru = problemă de alimentare sau o componentă internă defectă. Scoateți din priză 30 de secunde și reconectați direct în perete. Dacă tot clipește, e nevoie de măsurători.</div>
+    <h2 style="margin-top:0">Ce este normal și ce nu</h2>
+    <ul><li><strong>Aprins constant, televizor stins:</strong> normal. Aparatul are curent și așteaptă comanda.</li><li><strong>Stins, televizor pornit:</strong> normal. La Samsung ledul se stinge când apare imaginea.</li><li><strong>O clipire la apăsarea unei taste:</strong> normal. Televizorul confirmă că a primit comanda.</li><li><strong>Clipește continuu, ecran negru:</strong> nu este normal. Pornirea este întreruptă.</li><li><strong>Stins, iar televizorul nu pornește:</strong> altă situație, explicată în <a href={u('televizorul-samsung-nu-se-aprinde/')}>televizorul Samsung nu se aprinde</a>.</li></ul>
+    <p>Pe unele modele noi ledul este ascuns sub siglă, este alb sau lipsește, așa că nu trageți concluzii doar din culoare.</p>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2>Trei verificări înainte să sunați</h2>
+    <ol><li><strong>Scoateți televizorul din priză</strong> și așteptați cel puțin treizeci de secunde. Dacă aveți cutie One Connect, scoateți-o și pe ea.</li><li><strong>Reconectați direct în perete</strong>, fără prelungitor și fără priză cu protecție. Protecțiile se uzează și pot livra o tensiune instabilă.</li><li><strong>Deconectați tot restul:</strong> HDMI, USB, antenă. Un aparat extern defect poate împiedica pornirea. Dacă televizorul pornește gol, reconectați cablurile pe rând.</li></ol>
+    <p>Atât. Nu apăsați Power de zeci de ori: fiecare pornire eșuată solicită din nou circuitul care are deja o problemă.</p>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2>Ce poate fi defect</h2>
+    <p><strong>Benzile LED din spatele ecranului.</strong> După câțiva ani de folosire, un led defect poate face ca sursa să intre în protecție. Uneori ecranul se luminează o clipă, apoi se stinge și ledul roșu reîncepe să clipească. Detalii despre reparație, pe <a href={u('inlocuire-leduri-tv/')}>înlocuire leduri TV</a>.</p>
+    <p><strong>Sursa de alimentare.</strong> Dacă una dintre tensiuni lipsește sau oscilează, placa principală nu primește ce are nevoie și oprește pornirea.</p>
+    <p><strong>Placa principală.</strong> Mai rar, sursa este bună, dar televizorul se oprește la verificările de la pornire. Lucrările pe placa de bază le facem în atelier, cu transport asigurat de noi.</p>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2>De ce nu ne bazăm pe numărul de clipiri</h2>
+    <p>Pe internet circulă tabele care promit că trei clipiri înseamnă sursa, iar cinci, placa. Le tratăm cu rezervă: același număr poate însemna altceva pe altă serie. Numărul de clipiri ne ajută la telefon, împreună cu modelul exact de pe etichetă, dar piesa o hotărâm după măsurători.</p>
+    <p>Ce ne spuneți când sunați: modelul, de câte ori clipește înainte de pauză, dacă se aude vreun clic din spate și dacă ecranul se luminează fie și o secundă. Un film de zece secunde trimis pe WhatsApp e și mai bun.</p>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2>Cât costă reparația</h2>
+    <p>Orientativ: înlocuirea ledurilor 250–1.000 de lei, sursa de alimentare 230–530 de lei, placa principală 300–750 de lei. Prețul depinde de model și de diagonală, iar pe cel exact îl aflați după diagnosticarea gratuită. Lista completă este pe <a href={u('preturi-reparatii-tv/')}>prețuri reparații TV</a>.</p>
+    <p>Venim la domiciliu în București și Ilfov, fără taxă de deplasare. Televizoarele mai mari de 55 de inch le reparăm în atelier, unde avem loc să demontăm panoul în siguranță. Pentru alte defecte ale mărcii, vedeți <a href={u('reparatii-televizoare-samsung/')}>service Samsung București</a>.</p>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2>Întrebări frecvente</h2>
+    {faq.map(([q, a]) => <div style="margin:0 0 16px"><h3 style="margin:0 0 4px;font-size:17px">{q}</h3><p style="margin:0">{a}</p></div>)}
+  </div></section>
+
+  <section class="sec"><div class="wrap"><Testimoniale /></div></section>
+  <section class="sec"><div class="wrap"><Cta titlu="Ledul tot clipește?" text="Trimiteți-ne modelul și un film scurt pe WhatsApp. Venim cu piesa potrivită, diagnosticul e gratuit." /></div></section>
+</Base>

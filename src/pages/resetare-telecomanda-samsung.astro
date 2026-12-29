@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import Cifre from '../components/Cifre.astro';
+import Cta from '../components/Cta.astro';
+import Testimoniale from '../components/Testimoniale.astro';
+import { SITE, u } from '../data/site';
+
+const title = "Telecomanda Samsung nu merge? Resetare și reconectare";
+const description = "Resetați telecomanda Samsung, cu baterii sau solară, apoi o reconectați la televizor. Testul cu telefonul vă arată dacă de vină e televizorul.";
+const canonical = new URL(Astro.url.pathname, SITE.domeniu).href;
+
+const faq = [
+  ["Cum resetez o telecomandă Samsung?", "Dacă are baterii, le scoateți și țineți apăsat Power opt secunde. Dacă este solară, țineți Return și Enter apăsate zece secunde. După resetare, reconectați-o ținând Return și Play/Pauză lângă televizorul pornit."],
+  ["De ce merge doar butonul de pornire?", "Pornirea se transmite prin infraroșu, iar multe dintre celelalte comenzi, prin Bluetooth. Dacă merge doar Power, s-a pierdut împerecherea și trebuie refăcută."],
+  ["Pot folosi o telecomandă universală?", "Da, pentru funcțiile de bază: pornire, volum, canale. Comanda vocală și butoanele speciale merg de regulă doar cu telecomanda Samsung potrivită modelului."],
+  ["Reparați telecomenzi?", "Nu reparăm și nu vindem telecomenzi. Verificăm însă gratuit televizorul, dacă telecomanda emite și aparatul tot nu răspunde."],
+];
+
+const schemaExtra = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Acasă', item: SITE.domeniu + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Reparații televizoare Samsung', item: SITE.domeniu + '/reparatii-televizoare-samsung/' },
+      { '@type': 'ListItem', position: 3, name: "Resetare telecomandă Samsung", item: canonical },
+    ] },
+    { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+};
+---
+<Base title={title} description={description} schemaExtra={schemaExtra}>
+  <section class="hero-img"><div class="wrap">
+    <span class="badge">Samsung · telecomandă</span>
+    <h1>Telecomanda Samsung nu mai merge: resetare și reconectare</h1>
+    <p class="lead">De cele mai multe ori nu trebuie una nouă. O resetare și o reconectare durează un minut, iar un test simplu cu telefonul vă spune dacă problema e la telecomandă sau la televizor.</p>
+    <a class="btn btn-white" href={SITE.telefonHref}>📞 {SITE.telefon}</a>
+    <a class="btn btn-wa" href={SITE.whatsapp} rel="noopener">💬 WhatsApp</a>
+  </div></section>
+  <Cifre />
+
+  <section class="sec"><div class="wrap">
+    <div class="note-green" style="margin:0 0 22px"><strong>Pe scurt:</strong> <strong>Cu baterii:</strong> scoateți bateriile, țineți Power apăsat 8 secunde, puneți-le la loc. <strong>Solară:</strong> țineți Return și Enter apăsate 10 secunde. Apoi reconectați: lângă televizorul pornit, țineți <strong>Return și Play/Pauză</strong> cel puțin 3 secunde.</div>
+    <h2 style="margin-top:0">Pasul 1: resetați telecomanda</h2>
+    <p><strong>Telecomandă cu baterii.</strong> Scoateți bateriile și țineți apăsat butonul Power opt secunde, ca să se descarce ce a rămas în circuit. Puneți baterii noi, nu pe cele vechi: o baterie slabă poate aprinde ledul, dar nu mai ține legătura Bluetooth.</p>
+    <p><strong>Telecomandă solară</strong> (televizoare din 2021 încoace, cu panou pe spate). Nu are baterii de schimbat. Țineți apăsate împreună Return și Enter, butonul din mijlocul rozetei, timp de zece secunde. Dacă a stat luni întregi într-un sertar, încărcați-o prin mufa USB-C de la baza ei.</p>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2>Pasul 2: reconectați-o la televizor</h2>
+    <ol><li>Porniți televizorul din butonul de pe el, dacă telecomanda nu răspunde.</li><li>Apropiați-vă la o jumătate de metru și îndreptați telecomanda spre partea de jos a ecranului.</li><li>Țineți apăsate împreună <strong>Return</strong> și <strong>Play/Pauză</strong>, cel puțin trei secunde.</li><li>Așteptați mesajul de pe ecran care confirmă conectarea.</li></ol>
+    <p>Dacă mesajul nu apare, scoateți televizorul din priză treizeci de secunde, porniți-l din nou și repetați. Pe modelele fără buton Play/Pauză, combinația este trecută în manualul televizorului.</p>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2>Testul cu telefonul: e telecomanda sau televizorul?</h2>
+    <p>Deschideți camera telefonului, îndreptați spre ea vârful telecomenzii și țineți apăsat Power. Semnalul infraroșu nu se vede cu ochiul liber, dar pe ecranul telefonului apare ca o lumină mică.</p>
+    <ul><li><strong>Se vede lumina:</strong> telecomanda emite. Dacă televizorul nu reacționează nici la Power, bănuiala cade pe receptorul din televizor.</li><li><strong>Nu se vede nimic:</strong> schimbați bateriile și repetați. Dacă rămâne la fel, telecomanda este defectă și se înlocuiește.</li><li><strong>Merge doar Power, restul nu:</strong> partea de infraroșu e bună, dar s-a pierdut legătura Bluetooth. Refaceți pasul 2.</li></ul>
+    <p>Unele camere de pe spatele telefoanelor filtrează infraroșul. Dacă nu vedeți nimic, încercați și cu camera de selfie înainte să trageți o concluzie.</p>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2>Cum folosiți televizorul până rezolvați</h2>
+    <p>Televizoarele Samsung au un buton fizic, de obicei sub siglă sau pe spate, într-un colț. Din el porniți aparatul și schimbați volumul sau sursa. A doua variantă este aplicația SmartThings, cu telefonul și televizorul în aceeași rețea Wi-Fi. Dacă tocmai internetul lipsește de pe televizor, vedeți <a href={u('cum-conectezi-tv-ul-samsung-la-internet/')}>ce faceți când televizorul Samsung nu se conectează la internet</a>.</p>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2>Când trebuie verificat televizorul</h2>
+    <p>Nu reparăm și nu vindem telecomenzi. Ce verificăm noi este cealaltă jumătate a problemei: receptorul infraroșu, modulul Bluetooth și placa televizorului. Merită să ne sunați dacă o telecomandă bună nu este văzută de televizor, dacă nici butonul de pe aparat nu răspunde sau dacă totul a început după o furtună ori o pană de curent.</p>
+    <p>Diagnosticarea și deplasarea sunt gratuite în București și Ilfov, iar prețul îl aflați înainte de reparație. Grila este pe <a href={u('preturi-reparatii-tv/')}>prețuri reparații TV</a>, iar celelalte defecte ale mărcii, pe <a href={u('reparatii-televizoare-samsung/')}>reparații televizoare Samsung</a>. Dacă televizorul nu pornește deloc, citiți întâi <a href={u('televizorul-samsung-nu-se-aprinde/')}>televizorul Samsung nu se aprinde</a>.</p>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2>Întrebări frecvente</h2>
+    {faq.map(([q, a]) => <div style="margin:0 0 16px"><h3 style="margin:0 0 4px;font-size:17px">{q}</h3><p style="margin:0">{a}</p></div>)}
+  </div></section>
+
+  <section class="sec"><div class="wrap"><Testimoniale /></div></section>
+  <section class="sec"><div class="wrap"><Cta titlu="Telecomanda e bună, dar televizorul nu răspunde?" text="Verificăm receptorul și placa televizorului la domiciliu. Diagnostic gratuit." /></div></section>
+</Base>

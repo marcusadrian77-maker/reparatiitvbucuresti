@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import Cifre from '../components/Cifre.astro';
+import Cta from '../components/Cta.astro';
+import Testimoniale from '../components/Testimoniale.astro';
+import { SITE, u } from '../data/site';
+
+const title = "Ai uitat codul PIN la televizorul Samsung? Cum revii la 0000";
+const description = "Codul PIN Samsung este implicit 0000. Dacă l-ați schimbat și l-ați uitat, îl resetați din telecomandă în câteva secunde, fără să pierdeți canalele.";
+const canonical = new URL(Astro.url.pathname, SITE.domeniu).href;
+
+const faq = [
+  ["Care este codul PIN la televizoarele Samsung?", "Codul implicit este 0000. Dacă a fost schimbat la configurare, îl readuceți la 0000 din telecomandă, fără să resetați tot televizorul."],
+  ["Pierd canalele dacă resetez doar PIN-ul?", "Nu. Secvența de taste schimbă numai codul. Canalele, aplicațiile și conturile se șterg doar la resetarea din fabrică, care este altă operațiune."],
+  ["Am făcut secvența și tot nu merge. Ce fac?", "Reluați-o cu televizorul pornit și fără nicio aplicație deschisă, apăsând fiecare tastă o singură dată. Dacă aveți un model din 2014 sau mai vechi, folosiți varianta Mute, 8, 2, 4, Power, cu televizorul în standby."],
+  ["Pot reseta PIN-ul fără telecomandă?", "Aplicația SmartThings de pe telefon funcționează ca telecomandă dacă telefonul și televizorul sunt în aceeași rețea. Nu toate modelele acceptă însă secvența trimisă din aplicație, așa că varianta sigură rămâne telecomanda originală."],
+];
+
+const schemaExtra = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Acasă', item: SITE.domeniu + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Reparații televizoare Samsung', item: SITE.domeniu + '/reparatii-televizoare-samsung/' },
+      { '@type': 'ListItem', position: 3, name: "Cod PIN Samsung uitat", item: canonical },
+    ] },
+    { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+};
+---
+<Base title={title} description={description} schemaExtra={schemaExtra}>
+  <section class="hero-img"><div class="wrap">
+    <span class="badge">Samsung · cod PIN</span>
+    <h1>Ați uitat codul PIN la televizorul Samsung</h1>
+    <p class="lead">Nu trebuie să resetați tot televizorul. PIN-ul revine la 0000 cu o combinație de taste de pe telecomandă, iar canalele și aplicațiile rămân la locul lor.</p>
+    <a class="btn btn-white" href={SITE.telefonHref}>📞 {SITE.telefon}</a>
+    <a class="btn btn-wa" href={SITE.whatsapp} rel="noopener">💬 WhatsApp</a>
+  </div></section>
+  <Cifre />
+
+  <section class="sec"><div class="wrap">
+    <div class="note-green" style="margin:0 0 22px"><strong>Pe scurt:</strong> încercați întâi <strong>0000</strong>. Dacă nu merge, cu televizorul pornit apăsați pe rând: <strong>Volum + → Return → Volum − → Return → Volum + → Return</strong>. Codul revine la 0000. Pe telecomanda clasică, începeți cu tasta <strong>Mute</strong>.</div>
+    <h2 style="margin-top:0">Întâi încercați 0000</h2>
+    <p>Samsung livrează televizoarele cu PIN-ul 0000. Dacă nimeni din casă nu l-a schimbat, acesta este. Pe modelele mai noi însă, codul se alege la prima configurare, iar mulți îl pun în grabă și îl uită până la prima aplicație blocată.</p>
+    <p>Merită încercate și codurile pe care le folosiți de obicei în familie. Televizorul cere același PIN peste tot: la blocarea canalelor, la instalarea sau blocarea aplicațiilor și la resetarea din fabrică.</p>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2>Resetarea PIN-ului cu telecomanda Smart (cea mică, fără cifre)</h2>
+    <ol><li>Porniți televizorul și ieșiți din orice aplicație.</li><li>Apăsați <strong>Volum +</strong>, apoi <strong>Return</strong> (săgeata înapoi).</li><li>Apăsați <strong>Volum −</strong>, apoi <strong>Return</strong>.</li><li>Apăsați din nou <strong>Volum +</strong>, apoi <strong>Return</strong>.</li></ol>
+    <p>La telecomenzile Samsung noi, volumul este o clapetă care se împinge în sus sau în jos, nu două butoane separate. Apăsați tastele una după alta, fără pauze lungi. Dacă nu iese din prima, reluați secvența de la început: cea mai frecventă greșeală este o apăsare sărită.</p>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2>Resetarea PIN-ului cu telecomanda clasică, cu cifre</h2>
+    <p><strong>Televizoare din 2015 încoace.</strong> Cu televizorul pornit, apăsați <strong>Mute</strong>, apoi Volum + → Return → Volum − → Return → Volum + → Return.</p>
+    <p><strong>Televizoare din 2014 sau mai vechi.</strong> Aici secvența se face cu televizorul în standby, adică stins din telecomandă, dar rămas în priză: <strong>Mute → 8 → 2 → 4 → Power</strong>. Televizorul pornește, iar codul este din nou 0000.</p>
+    <p>Dacă aparatul pornește imediat ce apăsați pe 8, modelul dumneavoastră este din generația mai nouă și trebuie folosită prima variantă.</p>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2>Cum puneți un cod nou</h2>
+    <p>După ce PIN-ul a revenit la 0000, îl puteți schimba din <strong>Setări → General</strong> (pe modelele recente, General și confidențialitate) <strong>→ Manager sistem → Schimbare PIN</strong>. Introduceți 0000, apoi codul nou de două ori. Notați-l undeva: e același cod pe care îl va cere televizorul și peste trei ani.</p>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2>Când PIN-ul nu este adevărata problemă</h2>
+    <p>Sunt două situații în care secvența de taste nu rezolvă nimic. Prima: televizorul nu reacționează la telecomandă, deci tastele nu ajung la el. Vedeți pașii din <a href={u('resetare-telecomanda-samsung/')}>resetarea telecomenzii Samsung</a>. A doua: codul este acceptat, dar televizorul se blochează, repornește singur sau revine la setările vechi. Atunci problema este la software sau la memoria internă, iar PIN-ul e doar locul în care ați observat-o.</p>
+    <p>Dacă vreți de fapt să ștergeți tot, de exemplu înainte să dați televizorul altcuiva, pașii sunt în ghidul <a href={u('resetarea-din-fabrica-si-instrumente-de-autodiagnosticare-pe-televizorul-samsung-partea-i/')}>resetare TV Samsung din fabrică</a>. Pentru blocaje care revin după resetare, venim noi: intervențiile de software costă între 80 și 230 de lei, iar diagnosticarea este gratuită. Toate intervențiile pe marcă sunt pe pagina de <a href={u('reparatii-televizoare-samsung/')}>reparații televizoare Samsung</a>.</p>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2>Întrebări frecvente</h2>
+    {faq.map(([q, a]) => <div style="margin:0 0 16px"><h3 style="margin:0 0 4px;font-size:17px">{q}</h3><p style="margin:0">{a}</p></div>)}
+  </div></section>
+
+  <section class="sec"><div class="wrap"><Testimoniale /></div></section>
+  <section class="sec"><div class="wrap"><Cta titlu="Televizorul Samsung tot blocat?" text="Dacă nici după PIN nu merge normal, venim la domiciliu. Diagnosticul este gratuit." /></div></section>
+</Base>

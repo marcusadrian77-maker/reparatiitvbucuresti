@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import Cifre from '../components/Cifre.astro';
+import Cta from '../components/Cta.astro';
+import Testimoniale from '../components/Testimoniale.astro';
+import { SITE, u } from '../data/site';
+
+const title = "Televizorul Samsung nu se conectează la internet? Soluții";
+const description = "Televizorul Samsung nu găsește rețeaua Wi-Fi? Verificați starea rețelei, resetați conexiunea, schimbați DNS-ul și aflați când e modulul defect.";
+const canonical = new URL(Astro.url.pathname, SITE.domeniu).href;
+
+const faq = [
+  ["De ce telefonul merge pe Wi-Fi și televizorul Samsung nu?", "Televizorul poate fi prea departe pentru banda de 5 GHz, poate avea parola veche salvată sau setări DNS care nu mai răspund. Resetarea rețelei și banda de 2,4 GHz rezolvă multe dintre aceste cazuri."],
+  ["Ce DNS pun la televizorul Samsung?", "8.8.8.8, introdus manual în Stare rețea → Setări IP. Este serverul public Google și ajută când conexiunea există, dar aplicațiile nu se încarcă."],
+  ["Se poate înlocui modulul Wi-Fi?", "Da, pe cele mai multe modele modulul este o plăcuță separată. Îl verificăm întâi, pentru că uneori e doar conectorul desprins."],
+  ["Televizorul nu e Smart. Îl pot conecta la internet?", "Direct nu, dar un media player legat la HDMI îi adaugă aplicațiile și Wi-Fi-ul. Adesea e o soluție bună și pentru un Smart TV vechi, care nu mai primește actualizări."],
+];
+
+const schemaExtra = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Acasă', item: SITE.domeniu + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Reparații televizoare Samsung', item: SITE.domeniu + '/reparatii-televizoare-samsung/' },
+      { '@type': 'ListItem', position: 3, name: "Samsung fără internet", item: canonical },
+    ] },
+    { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+};
+---
+<Base title={title} description={description} schemaExtra={schemaExtra}>
+  <section class="hero-img"><div class="wrap">
+    <span class="badge">Samsung · Wi-Fi și internet</span>
+    <h1>Televizorul Samsung nu se conectează la internet</h1>
+    <p class="lead">Telefonul merge pe Wi-Fi, televizorul nu. Iată cum aflați în câteva minute dacă e de vină routerul, o setare sau modulul Wi-Fi din televizor.</p>
+    <a class="btn btn-white" href={SITE.telefonHref}>📞 {SITE.telefon}</a>
+    <a class="btn btn-wa" href={SITE.whatsapp} rel="noopener">💬 WhatsApp</a>
+  </div></section>
+  <Cifre />
+
+  <section class="sec"><div class="wrap">
+    <div class="note-green" style="margin:0 0 22px"><strong>Pe scurt:</strong> reporniți routerul și scoateți televizorul din priză un minut. Apoi: <strong>Setări → Toate setările → Conexiune → Rețea → Stare rețea</strong>. Dacă tot nu merge, alegeți <strong>Resetare rețea</strong> și introduceți din nou parola Wi-Fi.</div>
+    <h2 style="margin-top:0">Întâi vedeți unde se rupe legătura</h2>
+    <p>Deschideți <strong>Setări → Toate setările → Conexiune → Rețea → Stare rețea</strong> (pe modelele mai vechi, Setări → General → Rețea). Televizorul arată un desen cu trei puncte: televizor, router, internet.</p>
+    <ul><li><strong>Ruptura e între televizor și router:</strong> parola, distanța sau modulul Wi-Fi.</li><li><strong>Ruptura e între router și internet:</strong> televizorul e în regulă. Reporniți routerul sau sunați furnizorul de internet.</li><li><strong>Totul e conectat, dar aplicațiile nu merg:</strong> problema e la DNS, la aplicație sau la software-ul televizorului.</li></ul>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2>Cum conectați televizorul Samsung la Wi-Fi</h2>
+    <ol><li>Intrați în <strong>Rețea → Deschidere setări de rețea</strong> și alegeți <strong>Wireless</strong>.</li><li>Selectați rețeaua din listă și scrieți parola, atent la literele mari.</li><li>Așteptați confirmarea și apăsați OK.</li></ol>
+    <p>Prin cablu e și mai simplu: legați televizorul la router cu un cablu de rețea și alegeți <strong>Prin cablu</strong>. Cablul este și cel mai bun test: dacă pe cablu merge, iar pe Wi-Fi nu, știți sigur că problema e doar partea wireless.</p>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2>Dacă găsește rețeaua, dar nu se conectează</h2>
+    <ol><li><strong>Resetare rețea</strong>, din același meniu. Șterge doar setările de conexiune, nu canalele și aplicațiile.</li><li><strong>Încercați ambele benzi.</strong> Rețeaua de 5 GHz e mai rapidă, dar trece greu prin pereți. Dacă routerul e în altă cameră, alegeți-o pe cea de 2,4 GHz.</li><li><strong>Schimbați DNS-ul:</strong> Stare rețea → Setări IP → Setare DNS → Introducere manuală → 8.8.8.8.</li><li><strong>Verificați data și ora</strong> televizorului. O dată greșită blochează conexiunile securizate, deci și aplicațiile.</li><li><strong>Faceți un hotspot de pe telefon.</strong> Dacă televizorul se conectează la telefon, problema e la router.</li></ol>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2>Dacă nu vede nicio rețea</h2>
+    <p>Aici setările nu mai ajută. Când telefonul vede cinci rețele, iar televizorul niciuna, bănuiala principală este modulul Wi-Fi sau conectorul lui. Scoateți întâi televizorul din priză un minut, fiindcă modulul se poate bloca. Dacă lista rămâne goală sau opțiunea Wireless e inactivă, modulul trebuie verificat.</p>
+    <p>Până la reparație, televizorul merge normal pe cablu de rețea sau cu un media player legat la HDMI.</p>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2>Ce facem noi și cât costă</h2>
+    <p>Testăm modulul la fața locului și vă spunem dacă e de înlocuit, dacă s-a desprins conectorul sau dacă problema e pe placa principală. Intervențiile de software și Smart TV, inclusiv cele de Wi-Fi, costă orientativ între 80 și 230 de lei, iar prețul exact îl aflați înainte de lucru. Vedeți și <a href={u('preturi-reparatii-tv/')}>lista de prețuri</a>.</p>
+    <p>Diagnosticarea și deplasarea sunt gratuite în București și Ilfov. Dacă televizorul cere un cod la resetare și nu îl mai știți, aveți pașii în <a href={u('cod-pin-tv-samsung-uitat/')}>cod PIN Samsung uitat</a>. Restul defectelor mărcii sunt pe <a href={u('reparatii-televizoare-samsung/')}>reparații televizoare Samsung</a>.</p>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2>Întrebări frecvente</h2>
+    {faq.map(([q, a]) => <div style="margin:0 0 16px"><h3 style="margin:0 0 4px;font-size:17px">{q}</h3><p style="margin:0">{a}</p></div>)}
+  </div></section>
+
+  <section class="sec"><div class="wrap"><Testimoniale /></div></section>
+  <section class="sec"><div class="wrap"><Cta titlu="Televizorul Samsung tot fără internet?" text="Verificăm modulul Wi-Fi la domiciliu, cu diagnostic gratuit în București și Ilfov." /></div></section>
+</Base>
