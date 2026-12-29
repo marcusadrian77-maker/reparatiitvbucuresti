@@ -45,7 +45,7 @@ export const SECTOARE: Record<number, Sector> = {
     nr: 2,
     slug: 'reparatii-tv-sector-2',
     titlu: 'Reparații Televizoare Sector 2 – Service TV la Domiciliu',
-    descriere: 'Reparații televizoare la domiciliu în Sectorul 2: Colentina, Tei, Pantelimon, Iancului, Obor. Deplasare și diagnosticare gratuite, garanție 6–12 luni.',
+    descriere: 'Reparații TV la domiciliu în Sectorul 2: Colentina, Tei, Pantelimon, Obor. Sursă 230–530 lei, leduri 250–1.000 lei. Deplasare și diagnosticare gratuite.',
     intro: 'Sectorul 2 are un fond locativ foarte amestecat — blocuri de patru etaje pe Colentina și Pantelimon, case pe Vatra Luminoasă, ansambluri noi pe Barbu Văcărescu și Dimitrie Pompeiu. Pe măsură ce vechimea aparatelor crește, cresc și defecțiunile de sursă și de backlight, care sunt exact tipul de reparație care se face rapid și ieftin la domiciliu.',
     context: 'Ne deplasăm pe toată lungimea Șoselei Colentina și a Șoselei Pantelimon, pe Bulevardul Lacul Tei, pe Iancului, Mihai Bravu, Ferdinand și Basarabia, până la limita cu Fundeni și Dobroești.',
     cartiere: ['Colentina', 'Tei', 'Pantelimon', 'Iancului', 'Obor', 'Vatra Luminoasă', 'Fundeni', 'Baicului', 'Ștefan cel Mare', 'Doamna Ghica', 'Floreasca-Barbu Văcărescu', 'Plumbuita'],
@@ -54,11 +54,12 @@ export const SECTOARE: Record<number, Sector> = {
     acces: 'Venim din Militari pe Orhideelor și pe la Gara de Nord, apoi pe Ștefan cel Mare spre Colentina, Pantelimon și Iancului, sau pe Mihai Bravu pentru zona Vatra Luminoasă și Basarabia. Este traseul pe care îl facem cel mai des după cel din propriul sector, așa că prindem frecvent și programări în aceeași zi.',
     interventii: [
       ['Surse afectate de variații de tensiune', 'Înlocuim condensatorii degradați și verificăm întreaga linie de alimentare, ca defecțiunea să nu revină peste câteva luni.'],
-      ['Backlight ars pe televizoare de 5–10 ani', 'Cea mai frecventă cauză de ecran negru cu sunet prezent. Înlocuim baretele LED defecte.'],
+      ['Backlight defect pe televizoare de 5–10 ani', 'Cea mai frecventă cauză de ecran negru cu sunet prezent. Înlocuim baretele LED defecte.'],
       ['Smart TV blocate la pornire', 'Rescriem memoria eMMC cu programator dedicat, când resetarea din meniu nu mai ajută.'],
       ['Televizoare din ansambluri noi', 'Pe Barbu Văcărescu și Dimitrie Pompeiu intervenim și pe modele recente, aflate încă în garanție extinsă — vă spunem când e mai bine să apelați la producător.'],
     ],
     faq: [
+      ['Cât costă o reparație TV în Sectorul 2?', 'Aceleași prețuri ca în tot Bucureștiul, fără taxă de deplasare. Orientativ: sursa 230–530 de lei, baretele LED 250–1.000 de lei, placa T-CON 180–450 de lei. Diagnosticarea este gratuită, iar prețul exact îl aflați înainte să începem lucrul.'],
       ['Ajungeți și în zona Fundeni sau Dobroești?', 'Da. Limita de est a Sectorului 2 și localitățile lipite de ea intră în aria de deplasare gratuită.'],
       ['Televizorul meu are 8 ani. Mai merită reparat?', 'Dacă defectul este sursa sau backlight-ul, aproape întotdeauna da. Dacă este panoul, de regulă nu — și vă spunem asta direct.'],
       ['Puteți veni după ora 18:00?', 'Programul obișnuit este 10:00–19:00, dar pentru Sectorul 2 ne putem organiza și mai târziu, dacă ne anunțați din timp.'],
