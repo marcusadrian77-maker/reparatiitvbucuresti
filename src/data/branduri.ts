@@ -290,4 +290,5 @@ export const RESCRISE = new Map<string, string>([
   ['diagnosticare-probleme-de-sunet-la-un-tv-samsung', 'De ce nu se aude sunetul la televizorul Samsung'],
   ['resetarea-din-fabrica-si-instrumente-de-autodiagnosticare-pe-televizorul-samsung-partea-i', 'Resetare TV Samsung: din meniu, telecomandă sau butoane'],
   ['resetarea-din-fabrica-si-instrumente-de-autodiagnosticare-pe-televizorul-samsung-partea-ii', 'De ce tremură imaginea la televizorul Samsung'],
+  ['cum-conectezi-tv-ul-samsung-la-internet', 'Televizorul Samsung nu se conectează la internet'],
 ]);
